@@ -1,0 +1,14 @@
+# Core detection / tracking
+ultralytics>=8.2.0          # YOLOv8 / YOLO11 + built-in ByteTrack & BoT-SORT trackers
+opencv-python>=4.8.0        # video I/O, drawing, homography
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10                 # smoothing / interpolation helpers
+matplotlib>=3.7             # heatmap & speed-distribution figures
+
+# Web UI
+streamlit>=1.33
+
+# Optional: lets you click calibration points directly on the frame.
+# If it is not installed, the app falls back to manual coordinate entry.
+streamlit-image-coordinates>=0.1.6

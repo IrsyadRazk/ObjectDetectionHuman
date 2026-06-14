@@ -1,0 +1,22 @@
+# Default parameters for the pedestrian movement analysis pipeline.
+# Everything here can also be overridden from the Streamlit sidebar.
+
+model:
+  # On a CPU-only laptop, 'yolov8n.pt' (nano) is fastest; 'yolov8s.pt' (small)
+  # is a bit more accurate but slower. Weights download automatically on first run.
+  weights: "yolov8n.pt"
+  conf: 0.30          # minimum detection confidence
+  iou: 0.50           # NMS IoU threshold
+  device: "cpu"       # "cpu", or "0" for the first CUDA GPU
+  tracker: "bytetrack.yaml"   # built-in Ultralytics tracker config
+  classes: [0]        # COCO class 0 = "person"
+
+processing:
+  frame_stride: 1     # analyse every Nth frame (raise to 2-3 to speed up on CPU)
+  smooth_window: 5    # rolling-median window (frames) used to de-jitter trajectories
+  max_plausible_speed_mps: 3.0   # speeds above this are treated as tracking noise and clipped
+
+avoidance:
+  proximity_threshold_m: 1.2   # interpersonal distance defining a "close encounter" (~personal space)
+  deviation_angle_deg: 20.0    # heading change that distinguishes an avoidance manoeuvre from a close pass
+  window_s: 1.0                # time window before/after closest approach used to measure deviation
